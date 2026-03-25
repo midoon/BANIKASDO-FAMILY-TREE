@@ -1,0 +1,304 @@
+:root {
+  --parchment: #f5f0e8;
+  --parchment-dark: #ede5d0;
+  --ink: #2c1810;
+  --ink-light: #5c3d2e;
+  --ink-faint: #8b6b5a;
+  --gold: #c9973a;
+  --gold-light: #e8c06a;
+  --gold-dark: #9b6f1e;
+  --crimson: #8b1a1a;
+  --sage: #4a6741;
+  --cream: #faf7f0;
+  --shadow: rgba(44, 24, 16, 0.15);
+  --shadow-deep: rgba(44, 24, 16, 0.35);
+  --male-bg: #e8f0f7;
+  --male-border: #4a7aab;
+  --female-bg: #fce8f0;
+  --female-border: #a84a7a;
+  --spouse-bg: #f0ece8;
+  --spouse-border: #9b8060;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Source Sans 3", sans-serif;
+  background-color: var(--parchment);
+  color: var(--ink);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(
+      ellipse at 20% 50%,
+      rgba(201, 151, 58, 0.04) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(139, 26, 26, 0.03) 0%,
+      transparent 60%
+    );
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--parchment-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 4px;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1,
+h2,
+h3 {
+  font-family: "Cinzel", serif;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--ink);
+  border: 1px solid var(--gold-dark);
+}
+.btn-primary:hover {
+  background: var(--gold-light);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink-light);
+  border: 1px solid var(--ink-faint);
+}
+.btn-secondary:hover {
+  background: var(--parchment-dark);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--crimson);
+  border: 1px solid var(--crimson);
+}
+.btn-danger:hover {
+  background: var(--crimson);
+  color: white;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* ===== FORMS ===== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+input,
+select,
+textarea {
+  padding: 8px 12px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 4px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 14px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 151, 58, 0.15);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 24, 16, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--cream);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 28px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 60px var(--shadow-deep);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--parchment-dark);
+}
+
+.modal-title {
+  font-family: "Cinzel", serif;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--ink-faint);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.modal-close:hover {
+  color: var(--ink);
+  background: var(--parchment-dark);
+}
+
+/* ===== BADGES ===== */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.badge-id {
+  background: var(--parchment-dark);
+  color: var(--ink-faint);
+  font-family: "Courier New", monospace;
+  font-weight: 600;
+}
+
+.badge-gen {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.badge-male {
+  background: var(--male-bg);
+  color: var(--male-border);
+}
+.badge-female {
+  background: var(--female-bg);
+  color: var(--female-border);
+}
+.badge-spouse {
+  background: var(--spouse-bg);
+  color: var(--spouse-border);
+}
+
+/* ===== TOAST ===== */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  box-shadow: 0 4px 16px var(--shadow-deep);
+  animation: slideIn 0.3s ease;
+}
+
+.toast-success {
+  background: var(--sage);
+  color: white;
+}
+.toast-error {
+  background: var(--crimson);
+  color: white;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ===== DIVIDER ===== */
+.ornamental-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--gold);
+  font-size: 18px;
+}
+.ornamental-divider::before,
+.ornamental-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
